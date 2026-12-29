@@ -9,9 +9,9 @@
     "aspects": [
       {
         "id": "connect-dialogue-animation-and-ui",
-        "state": "wiki-verified",
+        "state": "unverified",
         "rsprox": [],
-        "notes": "Wiki transcript (Transcript:Horvik, Claiming Corrupted Platebody) and Wiki: Corrupted armour items table (Platebody takes a pestle and mortar and an air rune from Horvik in Varrock). No local capture contains the exchange lines."
+        "notes": "Horvik-specific evidence only (broad aspect state unchanged): Wiki transcript (Transcript:Horvik, Claiming Corrupted Platebody) and Wiki: Corrupted armour items table (Platebody takes a pestle and mortar and an air rune from Horvik in Varrock). No local capture contains the exchange lines."
       }
     ]
   }
