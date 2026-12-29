@@ -1,0 +1,29 @@
+{
+  "item": "Minigames/Pyramid Plunder",
+  "note": "2026-12-29, branch fix/pyramid-sceptre-mummy-line: finding the Pharaoh's sceptre now plays the Guardian mummy's line after the item box (\"You have found my Master's Sceptre! You have been here long enough. Begone.\", chathead 615), with or without inventory space, as recorded (rsprox 549 rev227: item box tick 2348, the mummy's line on Continue at tick 2373) and in Transcript:Guardian mummy; the full-pack message now matches the transcript's wording. Verified by server/tests/pyramid-plunder.test.cjs (sceptre test: item box then mummy line; full pack drops outside with the mummy line). Task statuses unchanged.",
+  "implementedIn": [
+    "server/plugins/minigames/pyramidplunder/Common.PyramidPlunder.js",
+    "server/tests/pyramid-plunder.test.cjs"
+  ],
+  "parity": {
+    "aspects": [
+      {
+        "id": "pyramid-sceptre-mummy-line",
+        "name": "Guardian mummy line on finding the Pharaoh's sceptre",
+        "state": "wiki-verified",
+        "rsprox": [
+          {
+            "id": "227/549",
+            "visibility": "local",
+            "revision": 227,
+            "captureDate": null,
+            "worldActivity": "Leagues V, world 367",
+            "qualifiesForTargetMode": false,
+            "covered": ["Sceptre found with space: item box 193 at tick 2348, then on Continue the Guardian Mummy's line at tick 2373 with chathead animation 615."]
+          }
+        ],
+        "notes": "awardSceptre chains ItemStatementDialogue then the mummy's NpcDialogue (animation 615); a full pack drops the sceptre outside with the transcript's message, then the same line."
+      }
+    ]
+  }
+}

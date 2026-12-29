@@ -50,15 +50,17 @@ const MESSAGES = {
   scarabsLeave: "The scarabs scuttle away.",
   deadEndOpened: "You've already opened this door and it leads to a dead end.",
   sceptre: "You have found the Pharaoh's Sceptre.",
-  // Not yet checked against a capture: the snake check/charm lines, the swarm, the
-  // sarcophagus's Strength line, the mummy and the dropped sceptre below.
+  mummySceptre: "You have found my Master's Sceptre! You have been here long enough. Begone.",
+  // Not yet checked against a capture: the snake check/charm lines, the swarm and
+  // the sarcophagus's Strength line below. The sceptre find (item box, then the
+  // mummy's line at chathead 615) is rsprox 549 rev227 ticks 2348-2373.
   snake: "There's a snake in the urn!",
   noCharm: "You need a snake charm to do this.",
   charmed: "You charm the snake.",
   swarm: "A swarm of scarabs emerges from the chest!",
   sarcophagusWeak: "You need more Strength to push the lid of this sarcophagus.",
   mummy: "A mummy awakens!",
-  sceptreDropped: "You find a golden sceptre but have no space for it. It falls to the ground.",
+  sceptreDropped: "You find a golden sceptre but don't have space to carry it. Clear some space in your pack and pick the sceptre up, if you want it...",
   panelSearch: "You use your thieving skills to search the stone panel.",
 };
 
@@ -430,11 +432,11 @@ function endRun(player, { silent = false, keepPosition = false, timedOut = false
 }
 
 /** The Guardian mummy's chatbox line, as live shows it when time runs out. */
-function guardianSays(player, text) {
+function guardianSays(player, text, animation) {
   const { DialogueChainBuilder, NpcDialogue, EndDialogue } = getCore();
   if (!DialogueChainBuilder || !NpcDialogue) return;
   player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(
-    new NpcDialogue(0, ids().npc.guardian, text),
+    new NpcDialogue(0, ids().npc.guardian, text, undefined, animation),
     new EndDialogue(1),
   ));
 }
@@ -456,17 +458,24 @@ function giveArtefact(player, key) {
   return key;
 }
 
+/** The Guardian mummy's chathead sequence on the sceptre line (rsprox 549 tick 2373). */
+const MUMMY_SCEPTRE_ANIM = 615;
+
 /** Finding the sceptre ends the run at once, in an item box (as captured); with a full pack it lands outside. */
 function awardSceptre(player) {
   endRun(player, { silent: true });
-  const { Item, DialogueChainBuilder, ItemStatementDialogue } = getCore();
+  const { Item, DialogueChainBuilder, ItemStatementDialogue, NpcDialogue, EndDialogue } = getCore();
   const sceptre = ids().item.sceptre;
   if (player.getInventory().getFreeSlots() > 0) {
     player.getInventory().addItem(new Item(sceptre, 1));
-    player.getDialogueManager().startDialogues(new DialogueChainBuilder().add(new ItemStatementDialogue(0, sceptre, MESSAGES.sceptre)));
+    player.getDialogueManager().startDialogues(new DialogueChainBuilder()
+      .add(new ItemStatementDialogue(0, sceptre, MESSAGES.sceptre))
+      .add(new NpcDialogue(1, ids().npc.guardian, MESSAGES.mummySceptre, undefined, MUMMY_SCEPTRE_ANIM))
+      .add(new EndDialogue(2)));
   } else {
     getCore().ItemOnGroundManager.registerLocation(player, new Item(sceptre, 1), location(DATA.outside));
     player.sendMessage(MESSAGES.sceptreDropped);
+    guardianSays(player, MESSAGES.mummySceptre, MUMMY_SCEPTRE_ANIM);
   }
 }
 
